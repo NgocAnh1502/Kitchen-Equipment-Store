@@ -1,26 +1,23 @@
 package model;
 
 import java.math.BigDecimal;
-import java.sql.Timestamp; // Hoặc java.util.Date tùy vào kiểu dữ liệu của bạn
+import java.sql.Timestamp;
 
-// Model này khớp với các cột trong bảng lichsuthanhtoan của bạn
 public class LichSuThanhToan {
 
     private int id;
     private String maDonHang;
     private String tenKhachHang;
     private String email;
-    private String tenSanPham; // Đổi từ "tenanpham"
+    private String tenSanPham;
     private int soLuong;
-    private BigDecimal donGia; // Đổi từ "dongia"
-    private BigDecimal tongTien; // Đổi từ "tongtien"
-    private Timestamp ngayThanhToan; // Đổi từ "ngaythanhtoan"
+    private BigDecimal donGia;
+    private BigDecimal tongTien;
+    private Timestamp ngayThanhToan;
 
-    // (Thêm constructor rỗng)
     public LichSuThanhToan() {
     }
 
-    // (Thêm constructor đầy đủ - tùy chọn)
     public LichSuThanhToan(int id, String maDonHang, String tenKhachHang, String email, String tenSanPham, int soLuong, BigDecimal donGia, BigDecimal tongTien, Timestamp ngayThanhToan) {
         this.id = id;
         this.maDonHang = maDonHang;

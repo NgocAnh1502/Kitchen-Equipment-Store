@@ -17,7 +17,6 @@
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
         <style>
-            /* --- CSS TỔNG THỂ (GIỮ NGUYÊN) --- */
             body { font-family: Arial, sans-serif; margin: 0; background-color: #f0f0f0; }
             a { text-decoration: none; color: inherit; }
 
@@ -58,7 +57,6 @@
             .form-button { padding: 12px 25px; background-color: #d70018; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 1.1em; font-weight: bold; }
             .form-button:hover { background-color: #a00; }
 
-            /* --- CSS BẢNG GIỎ HÀNG (ĐÃ CẬP NHẬT) --- */
             .cart-table { width: 100%; border-collapse: collapse; margin-top: 20px; background-color: white; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); overflow: hidden; }
             .cart-table th, .cart-table td { border-bottom: 1px solid #ddd; padding: 12px; text-align: center; vertical-align: middle; }
             .cart-table th { background-color: #f7f7f7; font-weight: bold; text-align: center; }
@@ -67,13 +65,11 @@
             .remove-link { color: #dc3545; text-decoration: none; font-weight: bold; padding: 5px 10px; border: 1px solid #dc3545; border-radius: 4px; transition: 0.3s; }
             .remove-link:hover { background-color: #dc3545; color: white; }
 
-            /* CSS cho ô nhập số lượng */
             .qty-group { display: flex; align-items: center; justify-content: center; gap: 5px; }
             .qty-input { width: 50px; padding: 5px; text-align: center; border: 1px solid #ccc; border-radius: 4px; }
             .btn-update { background: none; border: none; color: #007bff; cursor: pointer; font-size: 1.2em; transition: 0.3s; }
             .btn-update:hover { color: #0056b3; transform: rotate(180deg); }
 
-            /* CSS cho phần Tổng tiền và Thuế */
             .cart-summary { background-color: white; padding: 20px; margin-top: 20px; border-radius: 8px; text-align: right; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
             .cart-summary p { margin: 8px 0; font-size: 1.1em; color: #555; }
             .cart-summary .final-total { font-size: 1.8em; font-weight: bold; color: #d70018; margin-top: 10px; border-top: 1px solid #eee; padding-top: 10px; }
@@ -125,7 +121,6 @@
                 <h3>Danh Mục Sản Phẩm</h3>
                 <ul>
                     <li><a href="home"><b>Tất Cả Sản Phẩm</b></a></li>
-                    <%-- Code logic danh mục giữ nguyên như cũ --%>
                     <%
                         List<DanhMuc> listCategories = (List<DanhMuc>) request.getAttribute("listCategories");
                         if (listCategories != null) {
@@ -145,11 +140,9 @@
                 <h2>Giỏ Hàng Của Bạn</h2>
 
                 <%
-                    // 0. Chuẩn bị định dạng tiền tệ
                     Locale vn = new Locale("vi", "VN");
                     NumberFormat vnFormat = NumberFormat.getCurrencyInstance(vn);
 
-                    // 1. Lấy giỏ hàng
                     Cart cart = (Cart) request.getAttribute("cart");
 
                     if (cart == null || cart.getItems().isEmpty()) {
@@ -174,22 +167,16 @@
                     <tbody>
                         <% for (Item item : cart.getItems()) {%>
                         <tr>
-                            <%-- Cột Mã Sản Phẩm --%>
                             <td><b><%= item.getProduct().getDetailID() %></b></td>
 
-                            <%-- Cột Hình Ảnh --%>
                             <td>
                                 <img src="<%= item.getProduct().getHinhAnh()%>" alt="<%= item.getProduct().getTenSanPham()%>">
                             </td>
-
-                            <%-- Cột Tên Sản Phẩm --%>
                             <td style="text-align: left;">
                                 <a href="detail?id=<%= item.getProduct().getDetailID()%>" style="font-weight: bold;">
                                     <%= item.getProduct().getTenSanPham()%>
                                 </a>
                             </td>
-
-                            <%-- Cột Số Lượng (Có thể sửa) --%>
                             <td>
                                 <form action="cart" method="GET" class="qty-group">
                                     <input type="hidden" name="action" value="update">
@@ -202,16 +189,10 @@
                                     </button>
                                 </form>
                             </td>
-
-                            <%-- Cột Đơn Giá --%>
                             <td style="color: #555;"><%= vnFormat.format(item.getProduct().getGia())%></td>
-
-                            <%-- Cột Thành Tiền (Giá * SL) --%>
                             <td style="color: #d70018; font-weight: bold;">
                                 <%= vnFormat.format(item.getQuantity() * item.getProduct().getGia().doubleValue())%>
                             </td>
-
-                            <%-- Cột Xóa --%>
                             <td>
                                 <a href="cart?action=remove&id=<%= item.getProduct().getDetailID()%>" class="remove-link" onclick="return confirm('Bạn có chắc muốn xóa sản phẩm này?');">
                                     <i class="fa-solid fa-trash"></i>
@@ -221,12 +202,10 @@
                         <% }%>
                     </tbody>
                 </table>
-
-                <%-- PHẦN TÍNH TOÁN TỔNG TIỀN VÀ THUẾ --%>
                 <%
-                    double tongTienHang = cart.getTotalMoney(); // Lấy tổng tiền hàng từ Cart
-                    double thueVAT = tongTienHang * 0.10; // Tính 10% thuế
-                    double tongThanhToan = tongTienHang + thueVAT; // Tổng phải trả
+                    double tongTienHang = cart.getTotalMoney();
+                    double thueVAT = tongTienHang * 0.10;
+                    double tongThanhToan = tongTienHang + thueVAT;
                 %>
 
                 <div class="cart-summary">
@@ -240,7 +219,7 @@
                     <a href="checkout" class="form-button">Tiến Hành Thanh Toán</a>
                 </div>
                 <%
-                    } // Đóng else
+                    }
                 %>
 
             </main>

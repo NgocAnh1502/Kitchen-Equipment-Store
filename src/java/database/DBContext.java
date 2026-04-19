@@ -16,7 +16,6 @@ public class DBContext {
             String username = "root";
             String password = "";
 
-            // Thêm ?useSSL=false&serverTimezone=UTC vào cuối
             String url = "jdbc:mysql://" + host + ":" + port + "/" + dbName + "?useSSL=false&serverTimezone=UTC";
 
             Class.forName("com.mysql.cj.jdbc.Driver");

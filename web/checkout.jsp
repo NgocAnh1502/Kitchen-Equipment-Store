@@ -17,68 +17,291 @@
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
         <style>
-            /* --- CSS TỔNG THỂ --- */
-            body { font-family: Arial, sans-serif; margin: 0; background-color: #f0f0f0; }
-            a { text-decoration: none; color: inherit; }
-            .top-bar { background-color: #d70018; color: white; padding: 5px 10%; font-size: 0.8em; text-align: right; }
-            .header-main { background-color: white; display: flex; align-items: center; justify-content: space-between; padding: 15px 10%; border-bottom: 1px solid #eee; }
-            .header-main .logo a { display: flex; align-items: center; gap: 10px; font-size: 2em; font-weight: bold; color: #d70018; }
-            .header-main .logo img { height: 50px; width: auto; }
-            .header-main .search-bar { display: flex; width: 40%; }
-            .header-main .search-bar input { width: 100%; padding: 10px; border: 2px solid #d70018; border-right: none; border-radius: 5px 0 0 5px; outline: none; }
-            .header-main .search-bar button { padding: 10px 15px; background-color: #d70018; color: white; border: none; border-radius: 0 5px 5px 0; cursor: pointer; }
-            .header-main .header-links { display: flex; gap: 20px; font-weight: bold; }
-            
-            .nav-bar { background-color: #d70018; padding: 0 10%; }
-            .nav-bar ul { list-style: none; margin: 0; padding: 0; display: flex; }
-            .nav-bar ul li a { display: block; color: white; padding: 14px 20px; font-weight: bold; transition: 0.3s; }
-            .nav-bar ul li a:hover { background-color: #a00; }
+            body {
+                font-family: Arial, sans-serif;
+                margin: 0;
+                background-color: #f0f0f0;
+            }
+            a {
+                text-decoration: none;
+                color: inherit;
+            }
+            .top-bar {
+                background-color: #d70018;
+                color: white;
+                padding: 5px 10%;
+                font-size: 0.8em;
+                text-align: right;
+            }
+            .header-main {
+                background-color: white;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 15px 10%;
+                border-bottom: 1px solid #eee;
+            }
+            .header-main .logo a {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                font-size: 2em;
+                font-weight: bold;
+                color: #d70018;
+            }
+            .header-main .logo img {
+                height: 50px;
+                width: auto;
+            }
+            .header-main .search-bar {
+                display: flex;
+                width: 40%;
+            }
+            .header-main .search-bar input {
+                width: 100%;
+                padding: 10px;
+                border: 2px solid #d70018;
+                border-right: none;
+                border-radius: 5px 0 0 5px;
+                outline: none;
+            }
+            .header-main .search-bar button {
+                padding: 10px 15px;
+                background-color: #d70018;
+                color: white;
+                border: none;
+                border-radius: 0 5px 5px 0;
+                cursor: pointer;
+            }
+            .header-main .header-links {
+                display: flex;
+                gap: 20px;
+                font-weight: bold;
+            }
 
-            .main-container { display: flex; width: 80%; margin: 20px auto; gap: 20px; }
-            .left-menu-container { width: 20%; background-color: white; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); align-self: flex-start; }
-            .left-menu-container h3 { background-color: #f7f7f7; padding: 15px; margin: 0; border-radius: 8px 8px 0 0; border-bottom: 1px solid #eee; }
-            .left-menu-container ul { list-style: none; padding: 10px; margin: 0; }
-            .left-menu-container ul li a { display: block; padding: 10px 12px; border-radius: 5px; font-weight: bold; }
-            .left-menu-container ul li a:hover { background-color: #f0f0f0; }
+            .nav-bar {
+                background-color: #d70018;
+                padding: 0 10%;
+            }
+            .nav-bar ul {
+                list-style: none;
+                margin: 0;
+                padding: 0;
+                display: flex;
+            }
+            .nav-bar ul li a {
+                display: block;
+                color: white;
+                padding: 14px 20px;
+                font-weight: bold;
+                transition: 0.3s;
+            }
+            .nav-bar ul li a:hover {
+                background-color: #a00;
+            }
+
+            .main-container {
+                display: flex;
+                width: 80%;
+                margin: 20px auto;
+                gap: 20px;
+            }
+            .left-menu-container {
+                width: 20%;
+                background-color: white;
+                border-radius: 8px;
+                box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+                align-self: flex-start;
+            }
+            .left-menu-container h3 {
+                background-color: #f7f7f7;
+                padding: 15px;
+                margin: 0;
+                border-radius: 8px 8px 0 0;
+                border-bottom: 1px solid #eee;
+            }
+            .left-menu-container ul {
+                list-style: none;
+                padding: 10px;
+                margin: 0;
+            }
+            .left-menu-container ul li a {
+                display: block;
+                padding: 10px 12px;
+                border-radius: 5px;
+                font-weight: bold;
+            }
+            .left-menu-container ul li a:hover {
+                background-color: #f0f0f0;
+            }
             /* Submenu CSS */
-            .left-menu-container ul li.has-children > a { background-color: #f7f7f7; color: #333; }
-            .left-menu-container ul li.has-children > a:hover { background-color: #333; color: white; }
-            .left-menu-container ul li ul.submenu { display: none; list-style: none; padding: 5px 0 0 0; }
-            .left-menu-container ul li ul.submenu li a { background-color: white; font-weight: normal; color: #555; padding-left: 25px; }
-            .left-menu-container ul li.has-children:hover > ul.submenu { display: block; }
+            .left-menu-container ul li.has-children > a {
+                background-color: #f7f7f7;
+                color: #333;
+            }
+            .left-menu-container ul li.has-children > a:hover {
+                background-color: #333;
+                color: white;
+            }
+            .left-menu-container ul li ul.submenu {
+                display: none;
+                list-style: none;
+                padding: 5px 0 0 0;
+            }
+            .left-menu-container ul li ul.submenu li a {
+                background-color: white;
+                font-weight: normal;
+                color: #555;
+                padding-left: 25px;
+            }
+            .left-menu-container ul li.has-children:hover > ul.submenu {
+                display: block;
+            }
 
-            .right-content-container { width: 80%; }
-            .footer { background-color: #f7f7f7; color: #333; padding: 20px; text-align: center; margin-top: 30px; border-top: 1px solid #eee; }
+            .right-content-container {
+                width: 80%;
+            }
+            .footer {
+                background-color: #f7f7f7;
+                color: #333;
+                padding: 20px;
+                text-align: center;
+                margin-top: 30px;
+                border-top: 1px solid #eee;
+            }
 
-            /* CSS Form & Checkout */
-            .checkout-container { background-color: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
-            .checkout-columns { display: flex; gap: 30px; }
-            .checkout-info { width: 50%; }
-            .checkout-summary { width: 50%; }
-            
-            .form-group { margin-bottom: 15px; }
-            .form-group label { display: block; margin-bottom: 5px; font-weight: bold; }
-            .form-group input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
-            .form-button { padding: 12px 25px; background-color: #d70018; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 1.1em; font-weight: bold; width: 100%; }
-            .form-button:hover { background-color: #a00; }
-            
-            .message.error { background-color: #f8d7da; color: #721c24; padding: 10px; border-radius: 5px; margin-bottom: 15px; }
+            .checkout-container {
+                background-color: white;
+                padding: 30px;
+                border-radius: 8px;
+                box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .checkout-columns {
+                display: flex;
+                gap: 30px;
+            }
+            .checkout-info {
+                width: 50%;
+            }
+            .checkout-summary {
+                width: 50%;
+            }
 
-            .cart-table { width: 100%; border-collapse: collapse; margin-top: 10px; background-color: #fff; border: 1px solid #eee; border-radius: 8px; overflow: hidden; }
-            .cart-table th, .cart-table td { border-bottom: 1px solid #ddd; padding: 10px; text-align: left; }
-            .cart-table th { background-color: #f7f7f7; }
+            .form-group {
+                margin-bottom: 15px;
+            }
+            .form-group label {
+                display: block;
+                margin-bottom: 5px;
+                font-weight: bold;
+            }
+            .form-group input {
+                width: 100%;
+                padding: 10px;
+                border: 1px solid #ccc;
+                border-radius: 4px;
+                box-sizing: border-box;
+            }
+            .form-button {
+                padding: 12px 25px;
+                background-color: #d70018;
+                color: white;
+                border: none;
+                border-radius: 5px;
+                cursor: pointer;
+                font-size: 1.1em;
+                font-weight: bold;
+                width: 100%;
+            }
+            .form-button:hover {
+                background-color: #a00;
+            }
 
-            /* === CSS MỚI CHO PHẦN TỔNG TIỀN === */
-            .summary-box { margin-top: 20px; padding-top: 15px; border-top: 2px solid #eee; }
-            .summary-row { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 1.1em; color: #555; }
-            .summary-row.total { font-size: 1.6em; font-weight: bold; color: #d70018; margin-top: 10px; border-top: 1px dashed #ccc; padding-top: 15px; }
+            .message.error {
+                background-color: #f8d7da;
+                color: #721c24;
+                padding: 10px;
+                border-radius: 5px;
+                margin-bottom: 15px;
+            }
+
+            .cart-table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-top: 10px;
+                background-color: #fff;
+                border: 1px solid #eee;
+                border-radius: 8px;
+                overflow: hidden;
+            }
+            .cart-table th, .cart-table td {
+                border-bottom: 1px solid #ddd;
+                padding: 10px;
+                text-align: left;
+            }
+            .cart-table th {
+                background-color: #f7f7f7;
+            }
+
+            .summary-box {
+                margin-top: 20px;
+                padding-top: 15px;
+                border-top: 2px solid #eee;
+            }
+            .summary-row {
+                display: flex;
+                justify-content: space-between;
+                margin-bottom: 10px;
+                font-size: 1.1em;
+                color: #555;
+            }
+            .summary-row.total {
+                font-size: 1.6em;
+                font-weight: bold;
+                color: #d70018;
+                margin-top: 10px;
+                border-top: 1px dashed #ccc;
+                padding-top: 15px;
+            }
 
             /* Modal */
-            .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.6); }
-            .modal-content { background-color: #fefefe; margin: 5% auto; padding: 20px; border: 1px solid #888; width: 400px; border-radius: 8px; text-align: center; box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2); }
-            .modal-content img { width: 250px; height: 250px; margin-bottom: 15px; object-fit: contain; }
-            .close-btn { color: #aaa; float: right; font-size: 28px; font-weight: bold; cursor: pointer; }
-            .close-btn:hover { color: black; }
+            .modal {
+                display: none;
+                position: fixed;
+                z-index: 1000;
+                left: 0;
+                top: 0;
+                width: 100%;
+                height: 100%;
+                overflow: auto;
+                background-color: rgba(0,0,0,0.6);
+            }
+            .modal-content {
+                background-color: #fefefe;
+                margin: 5% auto;
+                padding: 20px;
+                border: 1px solid #888;
+                width: 400px;
+                border-radius: 8px;
+                text-align: center;
+                box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+            }
+            .modal-content img {
+                width: 250px;
+                height: 250px;
+                margin-bottom: 15px;
+                object-fit: contain;
+            }
+            .close-btn {
+                color: #aaa;
+                float: right;
+                font-size: 28px;
+                font-weight: bold;
+                cursor: pointer;
+            }
+            .close-btn:hover {
+                color: black;
+            }
         </style>
     </head>
 
@@ -93,9 +316,9 @@
             <div class="header-links">
                 <a href="cart"><i class="fa-solid fa-cart-shopping"></i> Giỏ Hàng</a>
                 <% NguoiDung user = (NguoiDung) session.getAttribute("account");
-                   if (user == null) { %>
+                    if (user == null) { %>
                 <a href="login"><i class="fa-solid fa-right-to-bracket"></i> Đăng Nhập</a>
-                <% } else { %>
+                <% } else {%>
                 <a href="#"><i class="fa-solid fa-user"></i> <%= user.getHoTen()%></a>
                 <% } %>
             </div>
@@ -114,20 +337,23 @@
                 <h3>Danh Mục</h3>
                 <ul>
                     <li><a href="home"><b>Tất Cả Sản Phẩm</b></a></li>
-                    <% List<DanhMuc> listCategories = (List<DanhMuc>) request.getAttribute("listCategories");
-                       if (listCategories != null) {
-                           for (DanhMuc category : listCategories) {
-                               if (category.getParentCategoryID() == null) { %>
+                        <% List<DanhMuc> listCategories = (List<DanhMuc>) request.getAttribute("listCategories");
+                            if (listCategories != null) {
+                                for (DanhMuc category : listCategories) {
+                                if (category.getParentCategoryID() == null) {%>
                     <li class="has-children">
                         <a href="home?cid=<%= category.getCategoryID()%>"><%= category.getTenDanhMuc()%></a>
                         <ul class="submenu">
                             <% for (DanhMuc sub : listCategories) {
-                                   if (sub.getParentCategoryID() != null && sub.getParentCategoryID().equals(category.getCategoryID())) { %>
+                                    if (sub.getParentCategoryID() != null && sub.getParentCategoryID().equals(category.getCategoryID())) {%>
                             <li><a href="home?cid=<%= sub.getCategoryID()%>"><%= sub.getTenDanhMuc()%></a></li>
-                            <% } } %>
+                                <% }
+                                } %>
                         </ul>
                     </li>
-                    <% } } } %>
+                    <% }
+                            }
+                        } %>
                 </ul>
             </aside>
 
@@ -135,12 +361,12 @@
                 <div class="checkout-container">
                     <h2>Xác Nhận Đơn Hàng</h2>
                     <div class="checkout-columns">
-                        
+
                         <div class="checkout-info">
                             <h3>Thông Tin Giao Hàng</h3>
                             <form class="contact-form" action="checkout" method="POST" id="checkoutForm">
                                 <% String message = (String) request.getAttribute("message");
-                                   if (message != null) { %><div class="message error"><%= message%></div><% } %>
+                                    if (message != null) {%><div class="message error"><%= message%></div><% }%>
 
                                 <div class="form-group">
                                     <label>Họ Tên:</label>
@@ -168,10 +394,8 @@
                                 Locale vn = new Locale("vi", "VN");
                                 NumberFormat vnFormat = NumberFormat.getCurrencyInstance(vn);
                                 Cart cart = (Cart) request.getAttribute("cart");
-                                
-                                // === TÍNH TOÁN THUẾ ===
                                 double tongTienHang = cart.getTotalMoney();
-                                double thueVAT = tongTienHang * 0.10; // 10% VAT
+                                double thueVAT = tongTienHang * 0.10;
                                 double tongThanhToan = tongTienHang + thueVAT;
                             %>
                             <table class="cart-table">
@@ -186,7 +410,7 @@
                                     <% }%>
                                 </tbody>
                             </table>
-                            
+
                             <div class="summary-box">
                                 <div class="summary-row">
                                     <span>Tổng tiền hàng:</span>
@@ -212,14 +436,14 @@
                 <span class="close-btn" id="closeQrModal">&times;</span>
                 <h3 style="color: #d70018;">Quét mã thanh toán</h3>
                 <p>Sử dụng App Ngân hàng hoặc Ví điện tử</p>
-                
+
                 <img src="images/qr_momo.png" alt="Mã QR">
-                
+
                 <div style="background: #f9f9f9; padding: 15px; border-radius: 5px; margin-bottom: 15px;">
                     <p style="margin: 5px 0;">Số tiền: <strong style="color: #d70018; font-size: 1.2em;"><%= vnFormat.format(tongThanhToan)%></strong></p>
                     <p style="margin: 5px 0;">Nội dung: <strong><%= user.getSoDienThoai()%> Thanh toan</strong></p>
                 </div>
-                
+
                 <button type="button" class="form-button" id="submitFormBtn" style="background-color: #28a745;">Đã Thanh Toán</button>
             </div>
         </div>
@@ -233,20 +457,27 @@
             var btnSubmit = document.getElementById("submitFormBtn");
             var form = document.getElementById("checkoutForm");
 
-            btnOpen.onclick = function() {
+            btnOpen.onclick = function () {
                 var ten = document.getElementById("tenNguoiNhan").value;
                 var dc = document.getElementById("diaChi").value;
                 var sdt = document.getElementById("sdt").value;
-                
+
                 if (ten.trim() === "" || dc.trim() === "" || sdt.trim() === "") {
                     alert("Vui lòng nhập đầy đủ thông tin giao hàng!");
                     return;
                 }
                 modal.style.display = "block";
             }
-            btnClose.onclick = function() { modal.style.display = "none"; }
-            window.onclick = function(event) { if (event.target == modal) modal.style.display = "none"; }
-            btnSubmit.onclick = function() { form.submit(); }
+            btnClose.onclick = function () {
+                modal.style.display = "none";
+            }
+            window.onclick = function (event) {
+                if (event.target == modal)
+                    modal.style.display = "none";
+            }
+            btnSubmit.onclick = function () {
+                form.submit();
+            }
         </script>
     </body>
 </html>

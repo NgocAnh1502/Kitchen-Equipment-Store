@@ -2,9 +2,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 
 <%
-    // ==========================================
-    // KIỂM TRA QUYỀN TRUY CẬP
-    // ==========================================
     NguoiDung user = (NguoiDung) session.getAttribute("account");
     if (user == null) {
         response.sendRedirect("login.jsp");
@@ -14,22 +11,13 @@
         response.sendRedirect("home.jsp");
         return;
     }
-
-    // ==========================================
-    // KHAI BÁO BIẾN
-    // ==========================================
     final String DB_URL = "jdbc:mysql://localhost:3306/ban?useSSL=false&serverTimezone=UTC";
     final String DB_USER = "root";
     final String DB_PASS = "";
     
     List<Map<String, Object>> importHistory = new ArrayList<>();
     DecimalFormat df = new DecimalFormat("#,###");
-    // Định dạng ngày giờ VN
     SimpleDateFormat sdf = new SimpleDateFormat("HH:mm:ss 'ngày' dd/MM/yyyy");
-
-    // ==========================================
-    // XỬ LÝ DỮ LIỆU
-    // ==========================================
     Connection conn = null;
     Statement st = null;
     
@@ -46,18 +34,15 @@
                 historyEntry.put("id", rs.getInt("id"));
                 historyEntry.put("ten_sanpham", rs.getString("ten_sanpham"));
                 historyEntry.put("soluong_nhap", rs.getInt("soluong_nhap"));
-                historyEntry.put("don_gia_nhap", rs.getDouble("don_gia_nhap")); // THÊM MỚI
+                historyEntry.put("don_gia_nhap", rs.getDouble("don_gia_nhap"));
                 historyEntry.put("ten_nguoidung", rs.getString("ten_nguoidung"));
-                historyEntry.put("ghi_chu", rs.getString("ghi_chu")); // THÊM MỚI
-                
-                // Format lại ngày giờ
+                historyEntry.put("ghi_chu", rs.getString("ghi_chu"));
                 Timestamp ts = rs.getTimestamp("ngay_nhap");
                 historyEntry.put("ngay_nhap", sdf.format(ts));
                 
                 importHistory.add(historyEntry);
             }
         }
-        
     } catch (Exception e) {
         out.print("<div class='alert alert-danger'>Lỗi: " + e.getMessage() + "</div>");
     } finally {
@@ -113,8 +98,7 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <% for (Map<String, Object> entry : importHistory) { 
-                                // Tính toán tổng tiền
+                            <% for (Map<String, Object> entry : importHistory) {
                                 int soluong = (Integer) entry.get("soluong_nhap");
                                 double donGia = (Double) entry.get("don_gia_nhap");
                                 double tongTien = soluong * donGia;

@@ -17,23 +17,19 @@ public class OrderSuccessController extends HttpServlet {
             throws ServletException, IOException {
 
         try {
-            // 1. Lấy mã đơn hàng từ URL (mà CheckoutServlet đã gửi)
             String maDonHang = request.getParameter("id");
 
-            // 2. Lấy thông tin đơn hàng từ CSDL
             DonHangDAO dao = new DonHangDAO();
             List<LichSuThanhToan> orderItems = dao.getOrderByMaDonHang(maDonHang);
 
-            // 3. Gửi thông tin đơn hàng sang JSP
-            request.setAttribute("orderItems", orderItems); // Gửi cả list
-            request.setAttribute("maDonHang", maDonHang); // Gửi mã đơn hàng
+            request.setAttribute("orderItems", orderItems);
+            request.setAttribute("maDonHang", maDonHang);
 
-            // 4. Forward đến trang JSP
             request.getRequestDispatcher("order-success.jsp").forward(request, response);
 
         } catch (Exception e) {
             e.printStackTrace();
-            response.sendRedirect("home"); // Nếu lỗi, về trang chủ
+            response.sendRedirect("home");
         }
     }
 }

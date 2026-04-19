@@ -17,17 +17,14 @@ import jakarta.servlet.http.HttpServletResponse;
 @WebServlet(name = "RegisterController", urlPatterns = {"/register"})
 public class RegisterController extends HttpServlet {
 
-    // HIỂN THỊ TRANG ĐĂNG KÝ
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         try {
-            // Tải danh mục hiển thị bên trái (nếu bạn dùng layout)
             DanhMucDAO danhMucDAO = new DanhMucDAO();
             List<DanhMuc> listCategories = danhMucDAO.getAllCategories();
             request.setAttribute("listCategories", listCategories);
 
-            // Chuyển hướng đến trang register.jsp
             request.getRequestDispatcher("register.jsp").forward(request, response);
         } catch (Exception e) {
             e.printStackTrace();
@@ -35,7 +32,6 @@ public class RegisterController extends HttpServlet {
         }
     }
 
-    // XỬ LÝ KHI NGƯỜI DÙNG NHẤN NÚT ĐĂNG KÝ
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
@@ -46,7 +42,6 @@ public class RegisterController extends HttpServlet {
         String message = "";
 
         try {
-            // 1️⃣ Lấy dữ liệu từ form
             String hoTen = request.getParameter("hoTen");
             String email = request.getParameter("email");
             String soDienThoai = request.getParameter("soDienThoai");
@@ -54,7 +49,6 @@ public class RegisterController extends HttpServlet {
             String matKhau = request.getParameter("matKhau");
             String nhapLaiMatKhau = request.getParameter("nhapLaiMatKhau");
 
-            // 2️⃣ Kiểm tra dữ liệu đầu vào
             if (hoTen == null || hoTen.trim().isEmpty()
                     || email == null || email.trim().isEmpty()
                     || matKhau == null || matKhau.trim().isEmpty()) {
@@ -62,19 +56,17 @@ public class RegisterController extends HttpServlet {
             } else if (!matKhau.equals(nhapLaiMatKhau)) {
                 message = "⚠️ Mật khẩu và nhập lại mật khẩu không khớp.";
             } else {
-                // 3️⃣ Kiểm tra email đã tồn tại chưa
                 NguoiDungDAO nguoiDungDAO = new NguoiDungDAO();
                 if (nguoiDungDAO.checkUserExists(email)) {
                     message = "⚠️ Email này đã được đăng ký. Vui lòng dùng email khác.";
                 } else {
-                    // 4️⃣ Tạo tài khoản mới, mặc định role = 0 (user)
                     NguoiDung user = new NguoiDung(
                             hoTen,
                             email,
                             soDienThoai,
                             diaChi,
                             matKhau,
-                            0 // ✅ 0 = user thường
+                            0
                     );
 
                     boolean isSuccess = nguoiDungDAO.registerUser(user);

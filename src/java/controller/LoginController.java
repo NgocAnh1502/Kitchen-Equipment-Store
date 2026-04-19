@@ -17,12 +17,10 @@ import jakarta.servlet.http.HttpSession;
 @WebServlet(name = "LoginController", urlPatterns = {"/login"})
 public class LoginController extends HttpServlet {
 
-    // ======== HIỂN THỊ TRANG ĐĂNG NHẬP ========
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
-        // XỬ LÝ ĐĂNG XUẤT
         String action = request.getParameter("action");
         if ("logout".equals(action)) {
             HttpSession session = request.getSession(false);
@@ -33,7 +31,6 @@ public class LoginController extends HttpServlet {
             return;
         }
 
-        // HIỂN THỊ TRANG LOGIN
         try {
             DanhMucDAO danhMucDAO = new DanhMucDAO();
             List<DanhMuc> listCategories = danhMucDAO.getAllCategories();
@@ -46,7 +43,6 @@ public class LoginController extends HttpServlet {
         }
     }
 
-    // ======== XỬ LÝ KHI NGƯỜI DÙNG ĐĂNG NHẬP ========
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
@@ -74,16 +70,12 @@ public class LoginController extends HttpServlet {
                 request.setAttribute("message", message);
                 doGet(request, response);
             } else {
-                // Đăng nhập thành công
                 HttpSession session = request.getSession();
                 session.setAttribute("account", user);
 
-                // PHÂN QUYỀN THEO ROLE
                 if (user.isAdmin()) {
-                    // Nếu là admin → sang trang quản trị
                     response.sendRedirect("admin-dashboard.jsp");
                 } else {
-                    // Nếu là user → về trang chủ
                     response.sendRedirect("home");
                 }
             }

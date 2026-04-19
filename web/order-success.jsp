@@ -1,9 +1,7 @@
 <%@ page contentType="text/html" pageEncoding="UTF-8"%>
-<%-- Import các model cần thiết --%>
 <%@ page import="java.util.List" %>
 <%@ page import="model.DanhMuc" %>
 <%@ page import="model.NguoiDung" %>
-<%-- SỬA: Thêm 2 import này để nhận dữ liệu --%>
 <%@ page import="model.LichSuThanhToan" %>
 <%@ page import="java.util.List" %>
 
@@ -15,7 +13,6 @@
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
         <style>
-            /* --- CSS TỔNG THỂ (Giữ nguyên) --- */
             body {
                 font-family: Arial, sans-serif;
                 margin: 0;
@@ -192,16 +189,15 @@
                 border-top: 1px solid #eee;
             }
 
-            /* CSS RIÊNG CHO FORM/BUTTON */
             .form-container {
                 background-color: white;
                 padding: 30px;
                 border-radius: 8px;
                 box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-                text-align: center; /* Căn giữa nội dung thành công */
+                text-align: center; 
             }
             .form-button {
-                display: inline-block; /* Để nút không chiếm hết dòng */
+                display: inline-block; 
                 padding: 12px 25px;
                 background-color: #d70018;
                 color: white;
@@ -217,20 +213,18 @@
                 background-color: #a00;
             }
             
-            /* SỬA: Thêm CSS cho nút In (màu xanh) và icon */
             .form-button.print-button {
-                background-color: #007bff; /* Màu xanh dương */
-                margin-left: 10px; /* Khoảng cách */
+                background-color: #007bff;
+                margin-left: 10px; 
             }
             .form-button.print-button:hover {
                 background-color: #0056b3;
             }
             .success-icon {
                 font-size: 50px; 
-                color: #28a745; /* Màu xanh lá */
+                color: #28a745; 
                 margin-bottom: 15px;
             }
-            /* HẾT SỬA CSS */
 
         </style>
     </head>
@@ -258,7 +252,6 @@
                 <a href="cart">
                     <i class="fa-solid fa-cart-shopping"></i> Giỏ Hàng
                 </a>
-                <%-- Logic Đăng nhập/Xin chào --%>
                 <%
                     NguoiDung user = (NguoiDung) session.getAttribute("account");
                     if (user == null) {
@@ -294,7 +287,6 @@
                 <ul>
                     <li><a href="home"><b>Tất Cả Sản Phẩm</b></a></li>
                         <%
-                            // Lấy lại listCategories từ request (Controller phải gửi sang)
                             List<DanhMuc> listCategories = (List<DanhMuc>) request.getAttribute("listCategories");
 
                             if (listCategories != null) {
@@ -316,33 +308,27 @@
                                 </a>
                             </li>
                             <%
-                                    } // end if (con)
-                                } // end for (con)
+                                    }
+                                }
                             %>
                         </ul>
                     </li>
                     <%
-                                } // end if (cha)
-                            } // end for (cha)
-                        } // end if (list != null)
+                                } 
+                            }
+                        }
                     %>
                 </ul>
             </aside>
 
             <main class="right-content-container">
 
-                <%-- SỬA: Thêm code Java để lấy mã đơn hàng --%>
                 <%
-                    // Lấy dữ liệu mà OrderSuccessServlet đã gửi qua
                     String maDonHang = (String) request.getAttribute("maDonHang");
-                    
-                    // Lấy danh mục (nếu OrderSuccessServlet có gửi)
-                    // List<DanhMuc> listCategories = (List<DanhMuc>) request.getAttribute("listCategories");
                 %>
-                <%-- HẾT SỬA CODE JAVA --%>
 
 
-                <div class="form-container"> <%-- Bọc nội dung trong container nền trắng --%>
+                <div class="form-container">
                     
                     <div class="success-icon">
                         <i class="fa-solid fa-circle-check"></i>
@@ -370,8 +356,6 @@
         
         <script>
             function openInvoice() {
-                // Mở trang 'invoice' (Servlet) trong 1 cửa sổ mới
-                // và gửi kèm mã đơn hàng
                 window.open('invoice?id=<%= maDonHang %>', 
                             'InvoiceWindow', 
                             'width=800,height=700,scrollbars=yes');

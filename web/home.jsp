@@ -14,19 +14,17 @@
         <title>Trang Chủ - Bếp Xinh</title>
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
         <style>
-            /* --- CSS TỔNG THỂ MỚI (PHONG CÁCH GEARVN) --- */
             body {
                 font-family: Arial, sans-serif;
                 margin: 0;
-                background-color: #f0f0f0; /* Màu nền xám nhạt */
+                background-color: #f0f0f0;
             }
 
             a {
                 text-decoration: none;
-                color: inherit; /* Kế thừa màu từ thẻ cha */
+                color: inherit;
             }
 
-            /* 1. TOP BAR (Màu đỏ trên cùng) */
             .top-bar {
                 background-color: #d70018;
                 color: white;
@@ -35,7 +33,6 @@
                 text-align: right;
             }
 
-            /* 2. HEADER (Logo, Search, Cart) */
             .header-main {
                 background-color: white;
                 display: flex;
@@ -45,24 +42,18 @@
                 border-bottom: 1px solid #eee;
             }
 
-            /* --- Sửa CSS cho Logo --- */
             .header-main .logo a {
-                display: flex; /* Xếp logo và chữ Bếp Xinh nằm ngang */
-                align-items: center; /* Căn giữa logo và chữ theo chiều dọc */
-                gap: 10px; /* Khoảng cách giữa logo và chữ */
-
-                /* Giữ lại style cũ của bạn */
+                display: flex;
+                align-items: center;
+                gap: 10px;
                 font-size: 2em;
                 font-weight: bold;
                 color: #d70018;
             }
-
-            /* Style cho ảnh logo */
             .header-main .logo img {
-                height: 80px; /* Đặt chiều cao cố định cho logo (bạn có thể đổi số này) */
-                width: auto; /* Chiều rộng tự động theo chiều cao */
+                height: 80px;
+                width: auto;
             }
-            /* --- Hết CSS Logo --- */
 
             .header-main .search-bar {
                 display: flex;
@@ -100,7 +91,6 @@
                 font-weight: bold;
             }
 
-            /* 3. NAV BAR (Thanh điều hướng chính) */
             .nav-bar {
                 background-color: #d70018;
                 padding: 0 10%;
@@ -125,21 +115,19 @@
                 background-color: #a00;
             }
 
-            /* 4. MAIN CONTAINER (2 cột) */
             .main-container {
                 display: flex;
-                width: 80%; /* Giống GEARVN, chiếm 80% */
-                margin: 20px auto; /* Tự động căn giữa */
+                width: 80%; 
+                margin: 20px auto;
                 gap: 20px;
             }
 
-            /* 5. LEFT MENU MỚI */
             .left-menu-container {
                 width: 20%;
                 background-color: white;
                 border-radius: 8px;
                 box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-                align-self: flex-start; /* Giữ menu ở trên cùng */
+                align-self: flex-start;
             }
 
             .left-menu-container h3 {
@@ -178,11 +166,10 @@
                 color: #333;
             }
 
-            /* Ẩn/Hiện menu con */
             .left-menu-container ul li ul.submenu {
                 display: none;
                 list-style: none;
-                padding: 0 0 0 15px; /* Thụt lề menu con */
+                padding: 0 0 0 15px;
                 margin: 0;
             }
             .left-menu-container ul li ul.submenu li a {
@@ -194,12 +181,10 @@
                 display: block;
             }
 
-            /* 6. RIGHT CONTENT (Khung nội dung chính) */
             .right-content-container {
                 width: 80%;
             }
 
-            /* 8. PRODUCT GRID (Giữ nguyên) */
             .right-content-container h2 {
                 font-size: 1.5em;
                 margin-bottom: 15px;
@@ -210,7 +195,7 @@
                 gap: 15px;
             }
             .product-card {
-                width: calc(25% - 12px); /* 4 sản phẩm 1 hàng */
+                width: calc(25% - 12px);
                 background-color: white;
                 border: 1px solid #eee;
                 border-radius: 8px;
@@ -218,7 +203,7 @@
                 box-shadow: 0 2px 4px rgba(0,0,0,0.1);
                 transition: transform 0.2s;
                 padding: 10px;
-                box-sizing: border-box; /* Quan trọng */
+                box-sizing: border-box;
             }
             .product-card:hover {
                 transform: translateY(-5px);
@@ -259,20 +244,15 @@
                 background-color: #d70018;
             }
 
-            /* 9. FOOTER (Giữ nguyên) */
-            /* 9. FOOTER (Đã đổi màu) */
             .footer {
-                background-color: #f7f7f7; /* <-- Màu nền xám rất nhạt (Giống GEARVN) */
-                color: #333;              /* <-- Màu chữ tối (Giống GEARVN) */
+                background-color: #f7f7f7; 
+                color: #333;           
                 padding: 20px;
                 text-align: center;
                 margin-top: 30px;
                 font-size: 0.9em;
-                border-top: 1px solid #eee; /* Thêm đường kẻ mỏng ở trên */
+                border-top: 1px solid #eee; 
             }
-
-            /* 10. CSS CHO CÁC TRANG CON (Detail, Cart, Form) */
-            /* Cần giữ lại CSS cho các trang con này */
             .product-detail-container {
                 display: flex;
                 gap: 30px;
@@ -308,8 +288,7 @@
                 white-space: pre-wrap;
             }
 
-            /* Form (Contact, Register, Login, Checkout) */
-            .form-container { /* Thêm một thẻ bọc cho form */
+            .form-container {
                 background-color: white;
                 padding: 30px;
                 border-radius: 8px;
@@ -335,7 +314,7 @@
                 padding: 10px;
                 border: 1px solid #ccc;
                 border-radius: 4px;
-                box-sizing: border-box; /* Quan trọng */
+                box-sizing: border-box;
             }
             .form-group textarea {
                 height: 150px;
@@ -369,7 +348,6 @@
                 color: #721c24;
             }
 
-            /* Cart Table */
             .cart-table {
                 width: 100%;
                 border-collapse: collapse;
@@ -416,7 +394,6 @@
                 margin-right: 8px;
             }
             
-            /* --- CSS CHO PHÂN TRANG (MỚI) --- */
             .pagination-container {
                 display: flex;
                 justify-content: center;
@@ -449,7 +426,6 @@
                  background-color: #f0f0f0;
                  border: 1px solid #ddd;
             }
-            /* --- HẾT CSS PHÂN TRANG --- */
 
         </style>
     </head>
@@ -470,27 +446,23 @@
 
             <form class="search-bar" action="home" method="GET">
                 <input type="text" name="search" placeholder="Bạn cần tìm gì?" value="${param.search}"> <%-- Thêm value để giữ lại từ khóa tìm kiếm --%>
-                <button type="submit">Tìm</button> <%-- Thêm type="submit" --%>
+                <button type="submit">Tìm</button>
             </form>
 
             <div class="header-links">
                 <a href="cart">
-                    <%-- Thêm icon giỏ hàng --%>
                     <i class="fa-solid fa-cart-shopping"></i> Giỏ Hàng
                 </a>
 
-                <%-- Logic Đăng nhập/Xin chào --%>
                 <%
                     NguoiDung user = (NguoiDung) session.getAttribute("account");
                     if (user == null) {
                 %>
                 <a href="login">
-                    <%-- Thêm icon đăng nhập --%>
                     <i class="fa-solid fa-right-to-bracket"></i> Đăng Nhập
                 </a>
                 <% } else {%>
                 <a href="#">
-                    <%-- Thêm icon người dùng --%>
                     <i class="fa-solid fa-user"></i> Xin chào, <%= user.getHoTen()%>
                 </a>
                 <% } %>
@@ -499,7 +471,6 @@
 
         <nav class="nav-bar">
             <ul>
-                <%-- Thêm icon cho các link --%>
                 <li><a href="home"><i class="fa-solid fa-house"></i> Trang Chủ</a></li>
                 <li><a href="contact"><i class="fa-solid fa-envelope"></i> Liên Hệ</a></li>
 
@@ -512,11 +483,7 @@
         </nav>
 
         <div class="main-container">
-
-            <%-- === KHỐI MENU TRÁI === --%>
             <aside class="left-menu-container">
-               
-                <%-- 1. DANH MỤC SẢN PHẨM --%>
                 <h3>Danh Mục Sản Phẩm</h3>
                 <ul>
                     <li><a href="home"><b>Tất Cả Sản Phẩm</b></a></li>
@@ -541,21 +508,17 @@
                                 </a>
                             </li>
                             <%
-                                    } // end if (con)
-                                } // end for (con)
+                                    }
+                                }
                             %>
                         </ul>
                     </li>
                     <%
-                                } // end if (cha)
-                            } // end for (cha)
-                        } // end if (list != null)
+                                }
+                            }
+                        }
                     %>
                 </ul>
-
-                <%-- === 2. TÌM KIẾM NÂNG CAO (ĐÃ DI CHUYỂN VÀO ĐÂY) === --%>
-               
-                <%-- Thêm h3 có style giống h3 ở trên --%>
                 <h3 style="background-color: #f7f7f7; padding: 15px; margin: 0; border-top: 1px solid #eee;">
                     Tìm Kiếm Nâng Cao
                 </h3>
@@ -609,7 +572,6 @@
                 </form>
 
                 <script>
-                    // JS bật/tắt các phần tìm kiếm
                     document.getElementById("btnPrice").addEventListener("click", function() {
                         const p = document.getElementById("priceOptions");
                         const c = document.getElementById("categoryOptions");
@@ -626,7 +588,6 @@
                 </script>
                
             </aside>
-            <%-- === HẾT KHỐI MENU TRÁI === --%>
 
 
             <main class="right-content-container">
@@ -644,7 +605,6 @@
                 %>
                 <div class="product-grid">
                     <%
-                        // Code JSP hiển thị sản phẩm của bạn
                         Locale vn = new Locale("vi", "VN");
                         NumberFormat vnFormat = NumberFormat.getCurrencyInstance(vn);
                         List<SanPham> listProducts = (List<SanPham>) request.getAttribute("listProducts");
@@ -659,55 +619,44 @@
                         <a href="detail?id=<%= sp.getDetailID()%>" class="detail-button">Xem Chi Tiết</a>
                     </div>
                     <%
-                            } // Đóng for
+                            }
                         } else {
                     %>
                     <p>Không tìm thấy sản phẩm nào.</p>
                     <%
-                            } // Đóng if
+                            }
                     %>
                 </div> 
 
-                <%-- === KHỐI PHÂN TRANG (MỚI) === --%>
                 <%
-                    // Lấy các giá trị đã được set từ Servlet
                     Integer totalPages = (Integer) request.getAttribute("totalPages");
                     Integer currentPage = (Integer) request.getAttribute("currentPage");
 
-                    // Lấy lại các tham số filter (nếu có) để giữ chúng khi chuyển trang
-                    // Dùng EL (Expression Language) cho an toàn và ngắn gọn hơn
                     String cidParam = (request.getParameter("cid") != null) ? "&cid=" + request.getParameter("cid") : "";
                     String searchParam = (request.getParameter("search") != null) ? "&search=" + java.net.URLEncoder.encode(request.getParameter("search"), "UTF-8") : "";
                     String priceRangeParam = (request.getParameter("priceRange") != null) ? "&priceRange=" + request.getParameter("priceRange") : "";
 
-                    // Xây dựng chuỗi tham số cơ sở
                     String queryString = cidParam + searchParam + priceRangeParam;
 
                     if (totalPages != null && totalPages > 1) {
                 %>
                 <div class="pagination-container">
-                    <%-- Nút Previous --%>
                     <% if (currentPage > 1) {%>
                     <a href="home?page=<%= currentPage - 1%><%= queryString%>" class="page-arrow">&laquo;</a>
                     <% } %>
-
-                    <%-- Các nút số trang --%>
                     <% for (int i = 1; i <= totalPages; i++) {%>
                     <a href="home?page=<%= i%><%= queryString%>" 
                        class="<%= (i == currentPage) ? "page-active" : "page-number"%>">
                         <%= i%>
                     </a>
                     <% } %>
-
-                    <%-- Nút Next --%>
                     <% if (currentPage < totalPages) {%>
                     <a href="home?page=<%= currentPage + 1%><%= queryString%>" class="page-arrow">&raquo;</a>
                     <% } %>
                 </div>
                 <%
-                    } // end if (totalPages > 1)
+                    }
                 %>
-                <%-- === HẾT KHỐI PHÂN TRANG === --%>
                 
             </main>
         </div>

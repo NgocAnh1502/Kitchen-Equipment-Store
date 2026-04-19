@@ -22,7 +22,6 @@ import jakarta.servlet.http.HttpSession;
 @WebServlet(name = "CheckoutController", urlPatterns = {"/checkout"})
 public class CheckoutController extends HttpServlet {
 
-    // HIỂN THỊ TRANG XÁC NHẬN THANH TOÁN
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
@@ -31,25 +30,21 @@ public class CheckoutController extends HttpServlet {
         NguoiDung user = (NguoiDung) session.getAttribute("account");
         Cart cart = (Cart) session.getAttribute("cart");
 
-        // Bắt buộc phải đăng nhập
         if (user == null) {
             response.sendRedirect("login");
             return;
         }
         
-        // Bắt buộc phải có giỏ hàng
         if (cart == null || cart.getItems().isEmpty()) {
             response.sendRedirect("home");
             return;
         }
 
         try {
-            // Tải danh mục cho Left Menu
             DanhMucDAO danhMucDAO = new DanhMucDAO();
             List<DanhMuc> listCategories = danhMucDAO.getAllCategories();
             request.setAttribute("listCategories", listCategories);
 
-            // Gửi thông tin user và cart qua trang jsp
             request.setAttribute("user", user);
             request.setAttribute("cart", cart);
 
@@ -60,7 +55,6 @@ public class CheckoutController extends HttpServlet {
         }
     }
 
-    // XỬ LÝ KHI NGƯỜI DÙNG NHẤN "XÁC NHẬN ĐẶT HÀNG"
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
@@ -78,19 +72,14 @@ public class CheckoutController extends HttpServlet {
         }
 
         try {
-            // Lấy thông tin giao hàng từ form
             String tenNguoiNhan = request.getParameter("tenNguoiNhan");
             String diaChi = request.getParameter("diaChi");
             String sdt = request.getParameter("sdt");
 
-            // Tạo đơn hàng
             DonHangDAO donHangDAO = new DonHangDAO();
             boolean isSuccess = donHangDAO.createOrder(user, cart, tenNguoiNhan, diaChi, sdt);
 
             if (isSuccess) {
-                // ============================
-                // 1. Lưu vào bảng lichsuthanhtoan
-                // ============================
                 String newOrderCode = "DH-" + System.currentTimeMillis();
                 
                 String dbUrl = "jdbc:mysql://localhost:3306/ban?useSSL=false&serverTimezone=UTC";
@@ -110,14 +99,11 @@ public class CheckoutController extends HttpServlet {
                         ps.setDouble(7, item.getQuantity() * item.getProduct().getGia().doubleValue());
                         ps.addBatch();
                     }
-                    ps.executeBatch(); // Chèn tất cả sản phẩm vào lichsuthanhtoan
+                    ps.executeBatch();
                 } catch (Exception e) {
                     e.printStackTrace();
                 }
 
-                // ============================
-                // 2. Xóa giỏ hàng và chuyển trang
-                // ============================
                 session.removeAttribute("cart");
                 response.sendRedirect("order-success?id=" + newOrderCode);
 

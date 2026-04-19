@@ -14,7 +14,6 @@ public class NguoiDungDAO {
     PreparedStatement ps = null;
     ResultSet rs = null;
 
-    // ✅ Kiểm tra email tồn tại
     public boolean checkUserExists(String email) throws SQLException {
         String query = "SELECT * FROM nguoidung WHERE Email = ?";
         try {
@@ -31,7 +30,6 @@ public class NguoiDungDAO {
         }
     }
 
-    // ✅ Đăng ký tài khoản mới (mặc định role = 0 - user)
     public boolean registerUser(NguoiDung user) throws SQLException {
         String query = "INSERT INTO nguoidung (HoTen, Email, SoDienThoai, DiaChiChinh, PasswordHash, Role) "
                      + "VALUES (?, ?, ?, ?, ?, 0)";
@@ -57,7 +55,6 @@ public class NguoiDungDAO {
         return isSuccess;
     }
 
-    // ✅ Đăng nhập
     public NguoiDung login(String email, String password) throws SQLException {
         NguoiDung user = null;
         String query = "SELECT * FROM nguoidung WHERE Email = ? AND PasswordHash = ?";
@@ -89,7 +86,6 @@ public class NguoiDungDAO {
         return user;
     }
 
-    // ✅ Hàm đóng kết nối tiện dụng
     private void closeAll() {
         try {
             if (rs != null) rs.close();

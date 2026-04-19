@@ -7,22 +7,16 @@
 <%@ page import="java.text.NumberFormat" %>
 <%@ page import="java.util.Locale" %>
 <%@ page import="model.NguoiDung" %>
-<%-- Thêm import Cart và Item nếu bạn cần hiển thị thông tin giỏ hàng ở đây --%>
-<%-- <%@ page import="model.Cart" %> --%>
-<%-- <%@ page import="model.Item" %> --%>
 
 <!DOCTYPE html>
 <html>
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <%-- Lấy tên sản phẩm để đặt làm title --%>
         <% SanPham productForTitle = (SanPham) request.getAttribute("product");%>
         <title><%= (productForTitle != null) ? productForTitle.getTenSanPham() : "Chi Tiết Sản Phẩm"%> - Bếp Xinh</title>
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
         <style>
-            /* --- CSS TỔNG THỂ MỚI (PHONG CÁCH GEARVN) --- */
-            /* Dán toàn bộ CSS mới vào đây (giống hệt home.jsp) */
             body {
                 font-family: Arial, sans-serif;
                 margin: 0;
@@ -189,18 +183,16 @@
             .right-content-container {
                 width: 80%;
             }
-            /* 9. FOOTER (Đã đổi màu) */
             .footer {
-                background-color: #f7f7f7; /* <-- Màu nền xám rất nhạt (Giống GEARVN) */
-                color: #333;           /* <-- Màu chữ tối (Giống GEARVN) */
+                background-color: #f7f7f7;
+                color: #333;          
                 padding: 20px;
                 text-align: center;
                 margin-top: 30px;
                 font-size: 0.9em;
-                border-top: 1px solid #eee; /* Thêm đường kẻ mỏng ở trên */
+                border-top: 1px solid #eee; 
             }
 
-            /* CSS RIÊNG CHO TRANG CHI TIẾT */
             .product-detail-container {
                 display: flex;
                 gap: 30px;
@@ -236,7 +228,6 @@
                 white-space: pre-wrap;
             }
 
-            /* CSS Form dùng chung */
             .form-group {
                 margin-bottom: 15px;
             }
@@ -250,7 +241,6 @@
                 padding: 5px;
                 border: 1px solid #ccc;
                 border-radius: 4px;
-            } /* Style cho ô số lượng */
             .form-button {
                 padding: 12px 25px;
                 background-color: #d70018;
@@ -292,7 +282,6 @@
                 <a href="cart">
                     <i class="fa-solid fa-cart-shopping"></i> Giỏ Hàng
                 </a>
-                <%-- Logic Đăng nhập/Xin chào --%>
                 <%
                     NguoiDung user = (NguoiDung) session.getAttribute("account");
                     if (user == null) {
@@ -348,26 +337,24 @@
                                 </a>
                             </li>
                             <%
-                                    } // end if (con)
-                                } // end for (con)
+                                    }
+                                }
                             %>
                         </ul>
                     </li>
                     <%
-                                } // end if (cha)
-                            } // end for (cha)
-                        } // end if (list != null)
+                                }
+                            }
+                        }
                     %>
                 </ul>
             </aside>
 
             <main class="right-content-container">
 
-                <%-- Code JSP hiển thị chi tiết sản phẩm --%>
                 <%
                     Locale vn = new Locale("vi", "VN");
                     NumberFormat vnFormat = NumberFormat.getCurrencyInstance(vn);
-                    // Lấy sản phẩm từ request (được đặt tên là "product" trong DetailController)
                     SanPham product = (SanPham) request.getAttribute("product");
 
                     if (product != null) {

@@ -1,9 +1,7 @@
 <%@ page contentType="text/html" pageEncoding="UTF-8"%>
-<%-- Import các model cần thiết --%>
 <%@ page import="java.util.List" %>
 <%@ page import="model.DanhMuc" %>
 <%@ page import="model.NguoiDung" %>
-<%-- Thêm các import khác nếu cần --%>
 
 <!DOCTYPE html>
 <html>
@@ -13,8 +11,6 @@
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
         
         <style>
-            /* --- CSS TỔNG THỂ MỚI (PHONG CÁCH GEARVN) --- */
-            /* Dán toàn bộ CSS mới vào đây (giống hệt home.jsp/detail.jsp/cart.jsp) */
             body {
                 font-family: Arial, sans-serif;
                 margin: 0;
@@ -53,7 +49,6 @@
             .right-content-container { width: 80%; }
             .footer { background-color: #f7f7f7; color: #333; padding: 20px; text-align: center; margin-top: 30px; font-size: 0.9em; border-top: 1px solid #eee; }
 
-            /* CSS RIÊNG CHO FORM */
             .form-container { background-color: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
             .contact-form { max-width: 600px; margin: 0 auto; }
             .form-group { margin-bottom: 15px; }
@@ -95,7 +90,6 @@
                 <a href="cart">
                     <i class="fa-solid fa-cart-shopping"></i> Giỏ Hàng
                 </a>
-                <%-- Logic Đăng nhập/Xin chào --%>
                 <%
                     NguoiDung user = (NguoiDung) session.getAttribute("account");
                     if (user == null) {
@@ -151,28 +145,26 @@
                                                         </a>
                                                     </li>
                                     <%
-                                                } // end if (con)
-                                            } // end for (con)
+                                                } 
+                                            } 
                                     %>
                                         </ul>
                                     </li>
                     <%
-                                } // end if (cha)
-                            } // end for (cha)
-                        } // end if (list != null)
+                                }
+                            }
+                        }
                     %>
                 </ul>
             </aside>
 
             <main class="right-content-container">
                 
-                <div class="form-container"> <%-- Bọc form trong container nền trắng --%>
+                <div class="form-container">
                     <h2>Đăng Ký Tài Khoản</h2>
                     <p>Vui lòng điền thông tin để tạo tài khoản mới.</p>
                     
                     <form class="contact-form" action="register" method="POST">
-                        
-                        <%-- Hiển thị thông báo (nếu có) --%>
                         <%
                             String message = (String) request.getAttribute("message");
                             if (message != null) {

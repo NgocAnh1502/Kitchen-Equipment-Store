@@ -6,21 +6,17 @@
 <%@ page import="java.math.BigDecimal" %>
 
 <%
-    // Lấy dữ liệu list sản phẩm mà Servlet gửi qua
     List<LichSuThanhToan> orderItems = (List<LichSuThanhToan>) request.getAttribute("orderItems");
 
-    // Lấy thông tin chung từ sản phẩm ĐẦU TIÊN (vì nó giống nhau)
     LichSuThanhToan firstItem = orderItems.get(0);
     String maDonHang = firstItem.getMaDonHang();
     String tenKhachHang = firstItem.getTenKhachHang();
     String email = firstItem.getEmail();
-    String ngayMua = firstItem.getNgayThanhToan().toString(); // (Cần format đẹp hơn)
+    String ngayMua = firstItem.getNgayThanhToan().toString();
 
-    // Định dạng tiền tệ
     Locale vn = new Locale("vi", "VN");
     NumberFormat vnFormat = NumberFormat.getCurrencyInstance(vn);
 
-    // Tính tổng tiền
     BigDecimal grandTotal = BigDecimal.ZERO;
     for (LichSuThanhToan item : orderItems) {
         grandTotal = grandTotal.add(item.getTongTien());

@@ -1,9 +1,7 @@
 <%@ page contentType="text/html" pageEncoding="UTF-8"%>
-<%-- Import các model cần thiết --%>
 <%@ page import="java.util.List" %>
 <%@ page import="model.DanhMuc" %>
 <%@ page import="model.NguoiDung" %>
-<%-- Thêm các import khác nếu cần --%>
 
 <!DOCTYPE html>
 <html>
@@ -13,8 +11,6 @@
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
         <style>
-            /* --- CSS TỔNG THỂ MỚI (PHONG CÁCH GEARVN) --- */
-            /* Dán toàn bộ CSS mới vào đây (giống hệt các file JSP khác) */
             body {
                 font-family: Arial, sans-serif;
                 margin: 0;
@@ -278,7 +274,6 @@
                 <a href="cart">
                     <i class="fa-solid fa-cart-shopping"></i> Giỏ Hàng
                 </a>
-                <%-- Logic Đăng nhập/Xin chào --%>
                 <%
                     NguoiDung user = (NguoiDung) session.getAttribute("account");
                     if (user == null) {
@@ -334,27 +329,25 @@
                                 </a>
                             </li>
                             <%
-                                    } // end if (con)
-                                } // end for (con)
+                                    }
+                                }
                             %>
                         </ul>
                     </li>
                     <%
-                                } // end if (cha)
-                            } // end for (cha)
-                        } // end if (list != null)
+                                } 
+                            } 
+                        } 
                     %>
                 </ul>
             </aside>
 
             <main class="right-content-container">
 
-                <div class="form-container"> <%-- Bọc form trong container nền trắng --%>
+                <div class="form-container">
                     <h2>Đăng Nhập</h2>
 
                     <form class="contact-form" action="login" method="POST">
-
-                        <%-- Hiển thị thông báo (nếu có) --%>
                         <%
                             String message = (String) request.getAttribute("message");
                             if (message != null) {
@@ -366,7 +359,6 @@
                         <%
                             }
                         %>
-
                         <div class="form-group">
                             <label for="email">Email (Tên đăng nhập)</label>
                             <input type="email" id="email" name="email">
